@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হলিদ্রাচালা দারল ইসলাহ মাদ্রাসা এন্ড কিন্ডারগার্টেন</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:#f3f7f4;color:#18352a}
+header{background:linear-gradient(135deg,#087f5b,#0b5d46);color:white;text-align:center;padding:28px 15px}
+header h1{margin:0;font-size:27px} header p{margin:8px 0 0}
+.container{max-width:720px;margin:30px auto;padding:0 15px}
+.card{background:white;border-radius:16px;padding:24px;box-shadow:0 5px 20px #0001}
+h2{text-align:center;margin-top:0;color:#087f5b}
+label{display:block;margin:14px 0 6px;font-weight:bold}
+select,input,button{width:100%;padding:13px;border:1px solid #ccd8d2;border-radius:9px;font-size:16px}
+button{margin-top:18px;background:#087f5b;color:white;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#065f44}
+.result{display:none;margin-top:24px;border-top:1px solid #ddd;padding-top:20px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f0f8f4;padding:14px;border-radius:10px}
+table{width:100%;border-collapse:collapse;margin-top:18px} th,td{border:1px solid #ccd8d2;padding:10px;text-align:center} th{background:#e3f3ec}
+.pass{font-weight:bold;color:#087f5b}
+.note{text-align:center;color:#667;margin-top:18px;font-size:14px}
+@media(max-width:500px){header h1{font-size:22px}.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>হলিদ্রাচালা দারল ইসলাহ মাদ্রাসা এন্ড কিন্ডারগার্টেন</h1>
+<p>অনলাইন রেজাল্ট প্রকাশনা</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>রেজাল্ট অনুসন্ধান</h2>
+<label>পরীক্ষা নির্বাচন করুন</label>
+<select id="exam">
+<option>১ম মাসিক</option><option>১ম সাময়িক</option><option>২য় মাসিক</option>
+<option>২য় সাময়িক</option><option>৩য় মাসিক</option><option>বার্ষিক পরীক্ষা</option>
+</select>
+<label>রোল / Student ID</label>
+<input id="roll" placeholder="যেমন: 1001">
+<button onclick="searchResult()">রেজাল্ট দেখুন</button>
+
+<div class="result" id="result">
+<div class="info">
+<div><b>নাম:</b> <span id="name"></span></div>
+<div><b>রোল:</b> <span id="rollOut"></span></div>
+<div><b>শ্রেণি:</b> <span id="classOut"></span></div>
+<div><b>পরীক্ষা:</b> <span id="examOut"></span></div>
+</div>
+<table>
+<thead><tr><th>বিষয়</th><th>প্রাপ্ত নম্বর</th><th>গ্রেড</th></tr></thead>
+<tbody id="marks"></tbody>
+</table>
+<p><b>মোট নম্বর:</b> <span id="total"></span> &nbsp; | &nbsp; <b>GPA:</b> <span id="gpa"></span></p>
+<p class="pass" id="status"></p>
+<button onclick="window.print()">🖨️ রেজাল্ট প্রিন্ট করুন</button>
+</div>
+<p class="note">ডেমো রেজাল্ট: রোল 1001 ব্যবহার করে পরীক্ষা করুন।</p>
+</div>
+</div>
+
+<script>
+const demo = {
+ "1001": {
+   name:"মোঃ উদাহরণ শিক্ষার্থী", cls:"৬ষ্ঠ", 
+   marks:[["বাংলা",82],["ইংরেজি",78],["গণিত",88],["আরবি",85],["ইসলাম শিক্ষা",90]]
+ }
+};
+function grade(n){if(n>=80)return"A+";if(n>=70)return"A";if(n>=60)return"A-";if(n>=50)return"B";if(n>=40)return"C";if(n>=33)return"D";return"F";}
+function searchResult(){
+ const roll=document.getElementById("roll").value.trim(), exam=document.getElementById("exam").value;
+ const r=demo[roll];
+ if(!r){alert("এই রোলের কোনো ডেমো রেজাল্ট পাওয়া যায়নি। রোল 1001 দিয়ে চেষ্টা করুন।");return;}
+ document.getElementById("result").style.display="block";
+ document.getElementById("name").textContent=r.name;
+ document.getElementById("rollOut").textContent=roll;
+ document.getElementById("classOut").textContent=r.cls;
+ document.getElementById("examOut").textContent=exam;
+ let total=0, rows="";
+ r.marks.forEach(x=>{total+=x[1];rows+=`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${grade(x[1])}</td></tr>`});
+ document.getElementById("marks").innerHTML=rows;
+ document.getElementById("total").textContent=total;
+ document.getElementById("gpa").textContent=(total/r.marks.length>=80?"5.00":total/r.marks.length>=70?"4.00":total/r.marks.length>=60?"3.50":total/r.marks.length>=50?"3.00":total/r.marks.length>=40?"2.00":"1.00");
+ document.getElementById("status").textContent="ফলাফল: উত্তীর্ণ";
+}
+</script>
+</body>
+</html>
